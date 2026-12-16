@@ -13,9 +13,15 @@ immediately.
 
 ## Reviewer
 
-Use OpenAI's latest GPT Sol model (via `delegate_task` with `role: "review"` in
-T3 Code, or a native Sol subagent outside T3), unless the user names another
-model. One reviewer at a time; it must not start subagents.
+Use GPT 6.1 Sol with high reasoning effort for every round unless the user
+explicitly overrides the model or effort. Run one reviewer at a time and
+instruct it to avoid starting subagents.
+
+In T3 Code, verify availability with `orchestrator_capabilities`. Call
+`delegate_task` each round with `role: "review"`, `mode: "async"`, and
+`target: { model: "gpt-6.1-sol", options: { reasoningEffort: "high" } }`.
+Outside T3, use a native Sol subagent with the same settings. If the requested
+model or effort is unavailable, report the blocker without substituting.
 
 ## Budget
 
